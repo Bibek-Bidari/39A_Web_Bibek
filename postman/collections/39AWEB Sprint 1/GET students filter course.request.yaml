@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/api/students?course=computing
+method: GET
+queryParams:
+  course: computing
+order: 5000

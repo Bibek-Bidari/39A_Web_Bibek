@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/api/students
+method: POST
+body:
+  type: json
+  content: "{\"name\":\"Sprint Student\",\r
+
+    \"course\":\"computing\"\r
+
+    }"
+order: 7000

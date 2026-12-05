@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\"name\":\"Sprint User\",\r
+
+    \"email\":\"sprint1user01@example.com\",\r
+
+    \"password\":\"SprintOne!2026\"}"
+order: 2000
