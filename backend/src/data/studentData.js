@@ -5,7 +5,7 @@ export const students =[
     {id: 4, name:"jane", course:"computing"},
     {id: 5, name:"mike", course:"computing"},
 ];
-let nxtId=5;
+let nxtId=6;
 
 export function generateId(){
     return nxtId++;
