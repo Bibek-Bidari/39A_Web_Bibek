@@ -65,7 +65,14 @@ backdrop-blur"
               <Button as={Link} to="/dashboard" variant="ghost">
                 Dashboard
               </Button>
-
+              <Button as={Link} to="/students" variant="ghost">
+                Students
+              </Button>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin" variant="ghost">
+                  users
+                </Button>
+              )}
               <Button variant="outline" onClick={handleLogout}>
                 Log out
               </Button>
@@ -127,6 +134,14 @@ hover:bg-slate-100"
                     Dashboard
                   </Button>
 
+                  <Button
+                    as={Link}
+                    to="/students"
+                    variant="outline"
+                    onClick={closeMenu}
+                  >
+                    Students
+                  </Button>
                   <Button onClick={handleLogout}>Log out</Button>
                 </>
               ) : (

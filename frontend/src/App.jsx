@@ -9,6 +9,10 @@ import { api } from "./api/client";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
+import Students from "./pages/Students";
+import AdminUsers from "./pages/AdminUsers";
+import RoleRoute from "./routes/RoleRoute";
+
 
 
 
@@ -31,6 +35,10 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/students" element={<Students />} />
+        <Route element={<RoleRoute roles={["admin"]} />}>
+          <Route path="/admin/users" element={<AdminUsers />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />
