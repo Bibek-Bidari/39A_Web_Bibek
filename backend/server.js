@@ -8,6 +8,9 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
 import { initDb } from "./src/config/initDb.js";
 import cors from "cors";
+import path from "node:path";
+import { UPLOAD_ROOT } from "./src/config/config.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 
 import { protect } from "./src/middleware/authMiddleware.js";
 const app = express();
@@ -24,6 +27,7 @@ app.use(express.json());
 //req.body is undefined unless we use express.json() middleware
 app.use(cookieParser());
 app.use(logger);
+app.use("/uploads/avatars", express.static(path.join(UPLOAD_ROOT, "avatars"), { maxAge: "7d" }));
 
 
 
@@ -42,7 +46,7 @@ app.get("/api/health",(req,res)=>{
 
 app.use("/api/students",protect,studentsRoutes);
 app.use("/api/auth", authRoutes);
-
+app.use("/api/profile", profileRoutes);
 app.get("/api/about",(req,res)=>{
     res.json({
         project:"class",
