@@ -11,6 +11,7 @@ import cors from "cors";
 import path from "node:path";
 import { UPLOAD_ROOT } from "./src/config/config.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
+import courseRoutes from "./src/routes/courseRoutes.js";
 
 import { protect } from "./src/middleware/authMiddleware.js";
 const app = express();
@@ -47,6 +48,8 @@ app.get("/api/health",(req,res)=>{
 app.use("/api/students",protect,studentsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/courses", protect,courseRoutes);
+
 app.get("/api/about",(req,res)=>{
     res.json({
         project:"class",
